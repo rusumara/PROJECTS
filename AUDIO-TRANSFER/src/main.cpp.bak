@@ -1,0 +1,43 @@
+#include <Arduino.h>
+#include <FS.h>      // SPIFFS
+#include <SPI.h>
+
+const int fpgaSS = D8;   // CS line to Basys3 JA4
+File audioFile;
+
+void setup() {
+    Serial.begin(115200);
+    SPI.begin(); // D5=SCK, D6=MISO, D7=MOSI
+    pinMode(fpgaSS, OUTPUT);
+    digitalWrite(fpgaSS, HIGH);
+
+    if (!SPIFFS.begin()) {
+        Serial.println("SPIFFS mount failed!");
+        while (1);
+    }
+
+    audioFile = SPIFFS.open("/audio.raw", "r");
+    if (!audioFile) {
+        Serial.println("Failed to open /audio.raw");
+        while (1);
+    }
+
+    Serial.println("Starting SPI audio transfer to FPGA...");
+}
+
+void loop() {
+    if (!audioFile.available()) {
+        Serial.println("Done, restarting...");
+        audioFile.seek(0, SeekSet);
+        delay(1000);
+        return;
+    }
+
+    uint8_t sample = audioFile.read();
+
+    digitalWrite(fpgaSS, LOW);
+    SPI.transfer(sample);
+    digitalWrite(fpgaSS, HIGH);
+
+    delayMicroseconds(125); // ~8 kHz sample rate
+}
