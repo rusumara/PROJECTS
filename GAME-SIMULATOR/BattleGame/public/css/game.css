@@ -1,0 +1,1254 @@
+/*==================================================
+            GLOBAL
+==================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#2d2d2d;
+    --panel:#3b3b3b;
+    --panel2:#2b2b2b;
+
+    --gold:#d9b24a;
+    --green:#47d964;
+    --red:#d94c4c;
+
+    --border:#5b5b5b;
+
+    --text:#f5f5f5;
+
+}
+
+html,
+body{
+
+    width:100%;
+    min-height:100%;
+
+}
+
+body{
+
+    background:#2d2d2d;
+
+    color:var(--text);
+
+    font-family:Segoe UI,Tahoma,sans-serif;
+
+}
+
+
+/*==================================================
+            MAIN
+==================================================*/
+
+.battle-container{
+
+    width:100%;
+
+    max-width:1400px;
+
+    margin:auto;
+
+    padding:35px;
+
+}
+
+
+/*==================================================
+            ROUND
+==================================================*/
+
+.round-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:35px;
+
+}
+
+.round-badge{
+
+    background:#1f1f1f;
+
+    color:white;
+
+    border:3px solid var(--gold);
+
+    border-radius:16px;
+
+    padding:12px 45px;
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    letter-spacing:4px;
+
+    box-shadow:
+        0 0 18px rgba(217,178,74,.35);
+
+}
+
+
+/*==================================================
+            ARENA
+==================================================*/
+
+.battlefield{
+
+    display:grid;
+
+    grid-template-columns:
+
+            1fr
+            180px
+            1fr;
+
+    align-items:center;
+
+    gap:40px;
+
+}
+
+
+/*==================================================
+            FIGHTERS
+==================================================*/
+
+.fighter{
+
+    background:var(--panel);
+
+    border:2px solid var(--border);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    min-height:520px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.45);
+
+}
+
+.fighter-name{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    margin-bottom:18px;
+
+}
+
+
+/*==================================================
+            CENTER
+==================================================*/
+
+.battle-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.vs{
+
+    font-size:70px;
+
+    font-weight:900;
+
+    color:var(--gold);
+
+    text-shadow:
+        0 0 18px rgba(217,178,74,.5);
+
+}
+
+
+/*==================================================
+            SPRITES
+==================================================*/
+
+.sprite-wrapper{
+
+    width:100%;
+
+    height:220px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-top:10px;
+
+    margin-bottom:20px;
+
+}
+
+.fighter-sprite{
+
+    width:160px;
+
+    image-rendering:pixelated;
+
+    transition:.25s;
+
+    filter:
+        drop-shadow(0 0 18px rgba(255,170,0,.35));
+
+}
+
+.monster .fighter-sprite{
+
+    transform:scaleX(-1);
+
+}
+
+.hero .fighter-sprite:hover{
+
+    transform:scale(1.08);
+
+}
+
+.monster .fighter-sprite:hover{
+
+    transform:scaleX(-1) scale(1.08);
+
+}
+/*==================================================
+                HP
+==================================================*/
+
+.hp-wrapper{
+
+    width:100%;
+
+    margin-bottom:18px;
+
+}
+
+.hp-text{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:6px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.hp-bar{
+
+    width:100%;
+
+    height:24px;
+
+    background:#1c1c1c;
+
+    border:2px solid #555;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    box-shadow:
+        inset 0 2px 6px rgba(0,0,0,.5);
+
+}
+
+.hp-fill{
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #3dde5d,
+        #77ff88
+    );
+
+    transition:
+        width .6s ease,
+        background .3s ease;
+
+}
+
+/*==================================================
+                STATS
+==================================================*/
+
+.stats{
+
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:12px;
+
+    margin-top:auto;
+
+}
+
+.stat{
+
+    background:var(--panel2);
+
+    border:1px solid #555;
+
+    border-radius:12px;
+
+    padding:12px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.2s;
+
+}
+
+.stat:hover{
+
+    transform:translateY(-2px);
+
+    border-color:var(--gold);
+
+}
+
+.stat span{
+
+    font-size:20px;
+
+}
+
+.stat strong{
+
+    color:white;
+
+}
+
+/*==================================================
+                BATTLE LOG
+==================================================*/
+
+.battle-log{
+
+    margin-top:40px;
+
+    background:var(--panel);
+
+    border:2px solid var(--border);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.35);
+
+}
+
+.log-title{
+
+    text-align:center;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+    color:var(--gold);
+
+}
+
+.log-panel{
+
+    height:240px;
+
+    overflow-y:auto;
+
+    background:#222;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    border:1px solid #444;
+
+}
+
+.log-panel p{
+
+    margin-bottom:10px;
+
+    font-size:17px;
+
+    line-height:1.6;
+
+}
+
+/* scrollbar */
+
+.log-panel::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.log-panel::-webkit-scrollbar-thumb{
+
+    background:#666;
+
+    border-radius:10px;
+
+}
+
+/*==================================================
+            SKILL BANNER
+==================================================*/
+
+.skill-banner{
+
+    position:fixed;
+
+    top:30px;
+
+    left:50%;
+
+    transform:translateX(-50%) translateY(-30px);
+
+    background:#1d1d1d;
+
+    color:white;
+
+    padding:14px 35px;
+
+    border:2px solid var(--gold);
+
+    border-radius:16px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    opacity:0;
+
+    transition:.35s;
+
+    z-index:999;
+
+}
+
+.skill-banner.show{
+
+    opacity:1;
+
+    transform:translateX(-50%) translateY(0);
+
+}
+
+/*==================================================
+            WINNER
+==================================================*/
+
+.winner-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.85);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    z-index:9999;
+
+}
+
+.winner-overlay.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+.winner-box{
+
+    width:420px;
+
+    background:#2f2f2f;
+
+    border:3px solid var(--gold);
+
+    border-radius:24px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:
+        0 0 40px rgba(217,178,74,.35);
+
+}
+
+.winner-trophy{
+
+    font-size:70px;
+
+    margin-bottom:20px;
+
+}
+
+.winner-title{
+
+    font-size:18px;
+
+    letter-spacing:4px;
+
+    color:#ccc;
+
+    margin-bottom:10px;
+
+}
+
+#winnerName{
+
+    font-size:42px;
+
+    margin-bottom:30px;
+
+}
+
+.again-btn{
+
+    background:var(--gold);
+
+    color:black;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:14px 28px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    font-weight:700;
+
+    transition:.2s;
+
+}
+
+.again-btn:hover{
+
+    transform:scale(1.05);
+
+}
+/*==================================================
+                ATTACK ANIMATIONS
+==================================================*/
+
+.hero.attack{
+
+    animation:heroAttack .45s ease;
+
+}
+
+.monster.attack{
+
+    animation:monsterAttack .45s ease;
+
+}
+
+@keyframes heroAttack{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    40%{
+
+        transform:translateX(55px) scale(1.03);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes monsterAttack{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    40%{
+
+        transform:translateX(-55px) scale(1.03);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*==================================================
+                HIT EFFECT
+==================================================*/
+
+.hit{
+
+    animation:hitFlash .35s;
+
+}
+
+@keyframes hitFlash{
+
+    0%{
+
+        filter:brightness(1);
+
+    }
+
+    25%{
+
+        filter:brightness(2);
+
+    }
+
+    50%{
+
+        filter:brightness(.6);
+
+    }
+
+    100%{
+
+        filter:brightness(1);
+
+    }
+
+}
+
+/*==================================================
+                HP DAMAGE EFFECT
+==================================================*/
+
+.hp-low{
+
+    animation:hpPulse .8s infinite;
+
+}
+
+@keyframes hpPulse{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(255,0,0,0);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 18px rgba(255,0,0,.6);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(255,0,0,0);
+
+    }
+
+}
+
+/*==================================================
+                DAMAGE POPUP
+==================================================*/
+
+.damage{
+
+    position:absolute;
+
+    font-size:34px;
+
+    font-weight:900;
+
+    color:#ff5050;
+
+    text-shadow:
+
+        2px 2px 8px black;
+
+    pointer-events:none;
+
+    animation:damageFloat .9s forwards;
+
+    z-index:500;
+
+}
+
+.damage.heal{
+
+    color:#45ff70;
+
+}
+
+.damage.critical{
+
+    color:#ffd54d;
+
+    font-size:42px;
+
+}
+
+.damage.miss{
+
+    color:#ffffff;
+
+}
+
+@keyframes damageFloat{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+
+            translateY(10px)
+
+            scale(.6);
+
+    }
+
+    20%{
+
+        opacity:1;
+
+        transform:
+
+            translateY(-10px)
+
+            scale(1.2);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+
+            translateY(-80px)
+
+            scale(.9);
+
+    }
+
+}
+
+/*==================================================
+                SHAKE
+==================================================*/
+
+.shake{
+
+    animation:shake .35s;
+
+}
+
+@keyframes shake{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    20%{
+
+        transform:translateX(-10px);
+
+    }
+
+    40%{
+
+        transform:translateX(10px);
+
+    }
+
+    60%{
+
+        transform:translateX(-8px);
+
+    }
+
+    80%{
+
+        transform:translateX(8px);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*==================================================
+                FADE IN LOG
+==================================================*/
+
+.log-panel p{
+
+    animation:fadeLog .3s;
+
+}
+
+@keyframes fadeLog{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==================================================
+                SPRITE GLOW
+==================================================*/
+
+.hero .fighter-sprite{
+
+    filter:
+
+        drop-shadow(0 0 20px rgba(80,160,255,.35));
+
+}
+
+.monster .fighter-sprite{
+
+    filter:
+
+        drop-shadow(0 0 20px rgba(255,70,70,.35));
+
+}
+
+/*==================================================
+                BUTTON
+==================================================*/
+
+.again-btn:active{
+
+    transform:scale(.96);
+
+}
+
+/*==================================================
+                RESPONSIVE
+==================================================*/
+
+@media(max-width:1100px){
+
+    .battlefield{
+
+        grid-template-columns:1fr;
+
+        gap:35px;
+
+    }
+
+    .battle-center{
+
+        order:2;
+
+    }
+
+    .hero{
+
+        order:1;
+
+    }
+
+    .monster{
+
+        order:3;
+
+    }
+
+    .vs{
+
+        font-size:52px;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .battle-container{
+
+        padding:18px;
+
+    }
+
+    .fighter{
+
+        min-height:auto;
+
+        padding:18px;
+
+    }
+
+    .fighter-name{
+
+        font-size:26px;
+
+    }
+
+    .fighter-sprite{
+
+        width:120px;
+
+    }
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .round-badge{
+
+        font-size:22px;
+
+        padding:10px 22px;
+
+    }
+
+    .winner-box{
+
+        width:92%;
+
+        padding:30px;
+
+    }
+
+    #winnerName{
+
+        font-size:32px;
+
+    }
+
+    .log-panel{
+
+        height:180px;
+
+    }
+
+}
+
+/*==================================================
+                    MENU
+==================================================*/
+
+.menu-page{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.menu-box{
+
+    width:650px;
+
+    padding:60px;
+
+    text-align:center;
+
+    background:#3b3b3b;
+
+    border:3px solid var(--gold);
+
+    border-radius:35px;
+
+    box-shadow:
+        0 0 35px rgba(0,0,0,.45);
+
+}
+
+.menu-title{
+
+    font-size:64px;
+
+    color:var(--gold);
+
+    margin-bottom:25px;
+
+    letter-spacing:4px;
+
+    text-shadow:
+        0 0 15px rgba(217,178,74,.45);
+
+}
+
+.menu-subtitle{
+
+    font-size:32px;
+
+    color:white;
+
+    margin-bottom:60px;
+
+}
+
+.start-btn{
+
+    width:240px;
+
+    height:240px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#565656;
+
+    color:white;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    border:4px solid var(--gold);
+
+    box-shadow:
+        0 0 25px rgba(0,0,0,.45);
+
+}
+
+.start-btn:hover{
+
+    transform:scale(1.08);
+
+    background:#666;
+
+    box-shadow:
+        0 0 35px rgba(217,178,74,.45);
+
+}
+
+.start-btn:active{
+
+    transform:scale(.96);
+
+}
+
+.history-container{
+
+    width:900px;
+    max-width:95%;
+    margin:60px auto;
+
+    background:#2d2d2d;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 0 30px rgba(0,0,0,.5);
+
+}
+
+.history-container h1{
+
+    text-align:center;
+
+    color:#f3c84b;
+
+    margin-bottom:30px;
+
+}
+
+.history-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.history-table th{
+
+    background:#3d3d3d;
+
+    color:#f3c84b;
+
+    padding:15px;
+
+}
+
+.history-table td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid #555;
+
+    color:white;
+
+}
+
+.history-table tr:hover{
+
+    background:#444;
+
+}
+
+.menu-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:40px;
+
+    margin-top:50px;
+
+}
+
+.history-btn{
+
+    width:230px;
+
+    height:230px;
+
+    border-radius:50%;
+
+    border:4px solid #d4af37;
+
+    background:#5a5a5a;
+
+    color:white;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+
+}
+
+.history-btn:hover{
+
+    transform:translateY(-8px) scale(1.05);
+
+    background:#666;
+
+    box-shadow:0 0 25px rgba(212,175,55,.6);
+
+}
+
+.history-btn:active{
+
+    transform:scale(.97);
+
+}
